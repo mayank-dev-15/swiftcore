@@ -1,0 +1,101 @@
+[package]
+name = "swiftcore"
+version = "0.1.0"
+edition = "2021"
+description = "Windows-focused command-line utilities with buffered I/O and parallel file processing."
+license = "MIT"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[dependencies]
+rayon = "1.10"
+memchr = "2.7"
+memmap2 = "0.9"
+sha2 = "0.10"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_System_Threading",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_SystemInformation",
+  "Win32_System_Memory",
+  "Win32_Storage_FileSystem",
+] }
+
+[[bin]]
+name = "fdir"
+path = "src/bin/fdir.rs"
+
+[[bin]]
+name = "fls"
+path = "src/bin/fls.rs"
+
+[[bin]]
+name = "ffind"
+path = "src/bin/ffind.rs"
+
+[[bin]]
+name = "fgrep"
+path = "src/bin/fgrep.rs"
+
+[[bin]]
+name = "ftype"
+path = "src/bin/ftype.rs"
+
+[[bin]]
+name = "fcopy"
+path = "src/bin/fcopy.rs"
+
+[[bin]]
+name = "fmove"
+path = "src/bin/fmove.rs"
+
+[[bin]]
+name = "fdel"
+path = "src/bin/fdel.rs"
+
+[[bin]]
+name = "ftree"
+path = "src/bin/ftree.rs"
+
+[[bin]]
+name = "fdu"
+path = "src/bin/fdu.rs"
+
+[[bin]]
+name = "fwhere"
+path = "src/bin/fwhere.rs"
+
+[[bin]]
+name = "fps"
+path = "src/bin/fps.rs"
+
+[[bin]]
+name = "fkill"
+path = "src/bin/fkill.rs"
+
+[[bin]]
+name = "fhash"
+path = "src/bin/fhash.rs"
+
+[[bin]]
+name = "fsys"
+path = "src/bin/fsys.rs"
+
+[[bin]]
+name = "fenv"
+path = "src/bin/fenv.rs"
+
+[[bin]]
+name = "fstat"
+path = "src/bin/fstat.rs"
+
+[[bin]]
+name = "flines"
+path = "src/bin/flines.rs"
